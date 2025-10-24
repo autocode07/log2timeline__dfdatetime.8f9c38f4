@@ -1004,42 +1004,6 @@ class TimeElementsInMilliseconds(TimeElementsWithFractionOfSecond):
         represents 1 millisecond (PRECISION_1_MILLISECOND).
   """
 
-  def __init__(self, time_elements_tuple=None, time_zone_offset=None):
-    """Initializes time elements.
-
-    Args:
-      time_elements_tuple (Optional[tuple[int, int, int, int, int, int, int]]):
-          time elements, contains year, month, day of month, hours, minutes,
-          seconds and milliseconds.
-      time_zone_offset (Optional[int]): time zone offset in number of minutes
-          from UTC or None if not set.
-
-    Raises:
-      ValueError: if the time elements tuple is invalid.
-    """
-    fraction_of_second = None
-    if time_elements_tuple:
-      if len(time_elements_tuple) < 7:
-        raise ValueError((
-            'Invalid time elements tuple at least 7 elements required,'
-            'got: {0:d}').format(len(time_elements_tuple)))
-
-      milliseconds = time_elements_tuple[6]
-      time_elements_tuple = time_elements_tuple[:6]
-
-      if (milliseconds < 0 or
-          milliseconds >= definitions.MILLISECONDS_PER_SECOND):
-        raise ValueError('Invalid number of milliseconds.')
-
-      fraction_of_second = (
-          decimal.Decimal(milliseconds) / definitions.MILLISECONDS_PER_SECOND)
-
-    super(TimeElementsInMilliseconds, self).__init__(
-        fraction_of_second=fraction_of_second,
-        time_elements_tuple=time_elements_tuple,
-        time_zone_offset=time_zone_offset)
-    self._precision = definitions.PRECISION_1_MILLISECOND
-
   @property
   def milliseconds(self):
     """int: number of milliseconds."""
