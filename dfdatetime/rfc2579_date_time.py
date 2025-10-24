@@ -8,7 +8,7 @@ from dfdatetime import factory
 from dfdatetime import interface
 
 
-class RFC2579DateTime(interface.DateTimeValues):
+class RFC2579DateTime():
   """RFC2579 date-time.
 
   The RFC2579 date-time structure is 11 bytes of size and contains:
