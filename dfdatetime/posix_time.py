@@ -298,7 +298,7 @@ class PosixTimeInMicroseconds(interface.DateTimeValues):
     self._timestamp = timestamp
     self._time_zone_offset = time_zone_offset
 
-  def CopyToDateTimeString(self):
+def CopyToDateTimeString(self):
     """Copies the POSIX timestamp to a date and time string.
 
     Returns:
