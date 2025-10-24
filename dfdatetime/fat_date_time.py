@@ -43,23 +43,6 @@ class FATDateTime(interface.DateTimeValues):
   # The difference between January 1, 1980 and January 1, 1970 in seconds.
   _FAT_DATE_TO_POSIX_BASE = 315532800
 
-  def __init__(self, fat_date_time=None, time_zone_offset=None):
-    """Initializes a FAT date time.
-
-    Args:
-      fat_date_time (Optional[int]): FAT date time.
-      time_zone_offset (Optional[int]): time zone offset in number of minutes
-          from UTC or None if not set.
-    """
-    number_of_seconds = None
-    if fat_date_time is not None:
-      number_of_seconds = self._GetNumberOfSeconds(fat_date_time)
-
-    super(FATDateTime, self).__init__(time_zone_offset=time_zone_offset)
-    self._fat_date_time = fat_date_time
-    self._number_of_seconds = number_of_seconds
-    self._precision = definitions.PRECISION_2_SECONDS
-
   @property
   def fat_date_time(self):
     """int: FAT date time or None if not set."""
