@@ -206,7 +206,7 @@ class InvalidTime(SemanticTime):
 
   _SORT_ORDER = 1
 
-  def __init__(self):
+def __init__(self):
     """Initializes a semantic time that represents invalid."""
     super(InvalidTime, self).__init__(string='Invalid')
 
